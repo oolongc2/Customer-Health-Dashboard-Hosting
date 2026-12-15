@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-12-15T03:47:27.993570+00:00",
+  "total_monitored": 5,
+  "summary": {
+    "red": 0,
+    "amber": 4,
+    "green": 1
+  },
+  "customers": [
+    {
+      "company_id": 43001496565,
+      "name": "AUTOGRILL VFS F&B",
+      "client_code": "131A052",
+      "pic": "nhung.le@trginternational.com",
+      "metrics": {
+        "p1_p2_30d": 0,
+        "sla_breaches_30d": 0,
+        "vol_30d": 2,
+        "avg_30d_baseline_90d": 5.67,
+        "volume_ratio_pct": 35.3,
+        "max_p1_open_business_days": 0,
+        "escalated_distinct_months_90d": []
+      },
+      "health_status": "Amber",
+      "signals": [
+        "Không chạm ngưỡng định lượng nào: P1/P2 30d = 0, SLA breach 30d = 0, volume ratio 35.3% (dưới 150%), không có P1 tồn đọng và không có tháng leo thang nào",
+        "Recurring issue: lỗi stuck session/đăng nhập SunSystems xuất hiện 6 lần trong 90 ngày, vượt ngưỡng amber recurring_90d = 3",
+        "Ticket 295895 có tag positive_csat nhưng hội thoại cho thấy khách chỉ xác nhận 'đã vào được' sau workaround clear session/cache, không có phản hồi cảm ơn, và đây là lần lặp thứ 6 của cùng lỗi",
+        "Ticket 295886 (tạo 17/11, cùng ngày với 295895) vẫn là lỗi stuck session nhưng không có CSAT, cho thấy lỗi tiếp diễn ngay sau khi xử lý",
+        "Theo ticket 291025, Infor Cloud đã được xác nhận là đang điều tra lỗi, chưa có giải pháp vĩnh viễn; hiện chỉ có workaround thủ công"
+      ],
+      "recurring_issues": [
+        "SunSystems stuck session/không đăng nhập được (291025, 291489, 291565, 294315, 295886, 295895): 6 ticket trong 90 ngày, gốc nằm ở phía server Infor Cloud, đang chờ root cause",
+        "Excel Crash liên quan external links/session clear (291565, 291728): 2 ticket trong 90 ngày, có thể liên quan lỗi session nên cần theo dõi"
+      ],
+      "silent_dissatisfaction_tickets": [
+        295895
+      ],
+      "recommended_action": "PIC Nhung Le nên yêu cầu team kỹ thuật cập nhật tiến độ root cause với Infor Cloud và đặt thời hạn cụ thể cho giải pháp vĩnh viễn, thay vì tiếp tục xử lý từng ticket bằng workaround. Đồng thời chủ động liên hệ người dùng bị kẹt session (Nam Nguyen, Linh Tran) để xác nhận lỗi đã ổn định và đưa ra hướng dẫn tự xử lý nhanh nếu lỗi tái diễn."
+    },
+    {
+      "company_id": 43004437988,
+      "name": "Accor Asia Pacific Corporation Singapore Pte Ltd (AAPC)",
+      "client_code": "27DA010 / 27DA044 (BME France)",
+      "pic": "andrew@trginternational.com",
+      "metrics": {
+        "p1_p2_30d": 0,
+        "sla_breaches_30d": 0,
+        "vol_30d": 4,
+        "avg_30d_baseline_90d": 1.33,
+        "volume_ratio_pct": 300.0,
+        "max_p1_open_business_days": 0,
+        "escalated_distinct_months_90d": [
+          "2026-11"
+        ]
+      },
+      "health_status": "Amber",
+      "signals": [
+        "Volume ratio 300% (4 ticket/30d so với baseline 1,33), vượt ngưỡng Amber 150%",
+        "Recurring: 6 ticket về lỗi AP Listing/AP upload trong 90 ngày, vượt ngưỡng Amber (>=3)",
+        "Ticket 295356 leo thang (Ben_escalation), có nhiều vòng trao đổi; hai lần import thất bại do header trống trong file trước khi được xử lý xong vào 08/12",
+        "Ticket 296991 (SunSystems slowness) gắn tag csat_neutral, không có CSAT thực tế, khách không xác nhận hài lòng sau khi đóng",
+        "Cụm 3 ticket 298546/298547/298548 tạo ngày 14/12 do khách gửi nhầm email cảnh báo lỗi (khách đã yêu cầu bỏ qua), làm tăng số volume giả",
+        "Chỉ số P1/P2 = 0, SLA breach = 0, P1 chưa đóng = 0, leo thang mới 1 tháng (2026-11): không đạt Red"
+      ],
+      "recurring_issues": [
+        "Lỗi AP Listing / AP upload file không xử lý được (file header trống, quy trình import SharePoint): 6 ticket trong 90 ngày (295252, 291972, 295356, 298546, 298547, 298548); trong đó 3 ticket ngày 14/12 là gửi nhầm, thực tế có 3 vấn đề độc lập",
+        "Hiệu năng/báo cáo lỗi SunSystems: 1 ticket (296991) trong 90 ngày, đã khắc phục bằng restart dịch vụ theo khuyến nghị Infor, cần theo dõi lại"
+      ],
+      "silent_dissatisfaction_tickets": [
+        295356,
+        296991
+      ],
+      "recommended_action": "PIC andrew@trginternational.com nên chủ động xác nhận với Ernest Popovici (Accor Procurement Data Engineering) quy trình chuẩn bị file AP Listing hàng tháng (12 header bắt buộc, không ô trống, đặt tên đúng định dạng) và kiểm tra lại file tháng 12 trước khi gửi. Đồng thời cần hướng dẫn khách không gửi cảnh báo tự động lặp lại, và theo dõi hiệu năng SunSystems sau restart để tránh tái diễn."
+    },
+    {
+      "company_id": 43005256185,
+      "name": "Admiral Hotel Manila - MGallery",
+      "client_code": "27DA043",
+      "pic": "andrew@trginternational.com",
+      "metrics": {
+        "p1_p2_30d": 0,
+        "sla_breaches_30d": 0,
+        "vol_30d": 6,
+        "avg_30d_baseline_90d": 3.67,
+        "volume_ratio_pct": 163.6,
+        "max_p1_open_business_days": 0,
+        "escalated_distinct_months_90d": []
+      },
+      "health_status": "Amber",
+      "signals": [
+        "Volume ratio 163.6% (6 ticket/30d so với baseline 3.67), vượt ngưỡng amber 150%",
+        "Recurring 90d: 5 ticket về khóa tài khoản/đăng nhập/mở khóa (297128, 294082, 294733, 297623, 298010), vượt ngưỡng amber 3 ticket",
+        "P1/P2 30d = 0, SLA breach 30d = 0, không có P1 chưa xử lý, không có tháng leo thang liên tiếp: không chạm ngưỡng Red",
+        "Bất mãn ngầm: ticket 297291 (Q&A lỗi đăng nhập/chậm, cuối tháng) được Infor xác định là critical và phải restart ứng dụng, nhưng bị tự động chuyển resolved 'tạm thời' ngày 02/12 mà không có xác nhận từ khách; trường escalated trong dữ liệu đang là false, không khớp với nội dung hội thoại",
+        "Ticket 298010 và 297128 có tag csat_positive nhưng không có bản ghi CSAT thực tế; khách chỉ phản hồi ngắn 'It's working now' / 'You may close the ticket' và cùng một nhóm lỗi tài khoản SunSystems lặp lại liên tục",
+        "Cụm Q&A (297291, 295031, 295268, 297623) cộng dồn thêm 4 ticket, tăng rủi ro cho khách hàng đang xử lý báo cáo cuối tháng"
+      ],
+      "recurring_issues": [
+        "Khóa tài khoản / mở khóa / reset mật khẩu / lỗi xác thực SunSystems và Q&A: 5 ticket trong 90 ngày (297128, 294082, 294733, 297623, 298010)",
+        "Lỗi Q&A (chậm, lỗi đăng nhập, lỗi Q&A-295031): 3-4 ticket trong 90 ngày (297291, 295031, 295268, 297623), trong đó 297291 liên quan sự cố hạ tầng cloud đã được Infor xử lý",
+        "Lỗi in journal / SunSystems reporting (504 Gateway Time-out, session lock, Browser Cache): 2 ticket trong 90 ngày (296999, 291394)"
+      ],
+      "silent_dissatisfaction_tickets": [
+        297291,
+        298010,
+        297128
+      ],
+      "recommended_action": "PIC andrew@trginternational.com nên lập buổi review với khách về nguyên nhân gốc của lỗi khóa tài khoản và lỗi Q&A (phối hợp Infor và đội hạ tầng), đồng thời xác nhận lại với đầu mối Accounts Payable (Maricar Payongayong) để đóng ticket dựa trên phản hồi thực tế. Ngoài ra nên rà soát chính sách mật khẩu tạm: ticket 297128 gửi mật khẩu tạm dạng văn bản trong hội thoại, cần chuyển sang kênh an toàn và yêu cầu đổi ngay."
+    },
+    {
+      "company_id": 43001995364,
+      "name": "Alma Resort Cam Ranh",
+      "client_code": "131A070",
+      "pic": "nhung.le@trginternational.com",
+      "metrics": {
+        "p1_p2_30d": 0,
+        "sla_breaches_30d": 0,
+        "vol_30d": 3,
+        "avg_30d_baseline_90d": 0.67,
+        "volume_ratio_pct": 450.0,
+        "max_p1_open_business_days": 0,
+        "escalated_distinct_months_90d": []
+      },
+      "health_status": "Amber",
+      "signals": [
+        "Volume ratio 450% (3 ticket 30 ngày so với baseline 0.67), vượt ngưỡng Amber 150%",
+        "Bất mãn ngầm trên ticket 296097: khách hàng nhận xét hướng dẫn của sales 'hời hợt' và yêu cầu TRG 'update giúp', sau đó phản đối việc hướng dẫn user tự làm vì 'rủi ro lớn nếu hệ thống ngừng hoạt động'",
+        "Ticket 298569 (đã đóng ngày 15/12, chưa có CSAT) là phần tiếp nối: khách hàng vẫn yêu cầu TRG thực hiện, TRG chuyển sang hướng 'user tự upgrade' và phản hồi ngoài giờ làm việc Việt Nam",
+        "Không có P1/P2 30 ngày, không có SLA breach, không có leo thang, không có P1 chưa xử lý"
+      ],
+      "recurring_issues": [
+        "Cập nhật/bảo mật OpenJDK cho SunSystems: 2 ticket trong 90 ngày (296097, 298569), chưa đạt ngưỡng 3 ticket; cả hai cùng liên quan đến lỗ hổng và yêu cầu cập nhật JDK"
+      ],
+      "silent_dissatisfaction_tickets": [
+        296097,
+        298569
+      ],
+      "recommended_action": "PIC nhung.le@trginternational.com nên chủ động gọi nhóm IT của Alma để làm rõ phạm vi trách nhiệm trên môi trường on-premise và xác nhận lại ai thực hiện cập nhật JDK, đồng thời đề xuất báo giá/dịch vụ hỗ trợ trực tiếp như khách đã yêu cầu. Cần theo dõi ticket tiếp theo về thuế (298235, mã thuế 10 từ 01/01/2027) và bổ sung CSAT để tránh tăng số ticket lặp lại."
+    },
+    {
+      "company_id": 43001496545,
+      "name": "Amanoi (formerly Aman Vinh Hy)",
+      "client_code": "131N035",
+      "pic": "nhung.le@trginternational.com",
+      "health_status": "Green",
+      "metrics": {
+        "p1_p2_30d": 0,
+        "sla_breaches_30d": 0,
+        "vol_30d": 0,
+        "avg_30d_baseline_90d": 0.0,
+        "volume_ratio_pct": null,
+        "max_p1_open_business_days": 0,
+        "escalated_distinct_months_90d": []
+      },
+      "signals": [],
+      "recurring_issues": [],
+      "silent_dissatisfaction_tickets": [],
+      "recommended_action": "Không có ticket phát sinh trong 90 ngày qua."
+    }
+  ]
+}

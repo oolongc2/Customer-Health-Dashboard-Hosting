@@ -1,0 +1,6 @@
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://*.sharepoint.com https://*.sharepoint-df.com
+  X-Content-Type-Options: nosniff
+
+/health_data.json
+  Cache-Control: no-store, no-cache, must-revalidate
